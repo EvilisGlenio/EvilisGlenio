@@ -2,7 +2,7 @@
 
 Sou desenvolvedor full stack em Natal/RN e trabalho com TypeScript, NestJS, Next.js e PostgreSQL.
 
-Na [Montenegro](https://www.linkedin.com/in/evilis-glenio/) faço parte do time que constrói a NumbersTech, uma plataforma para escritórios de contabilidade:
+Na Montenegro faço parte do time que constrói a NumbersTech, uma plataforma para escritórios de contabilidade:
 
 - Fiz a captura automática de notas fiscais (NF-e, CT-e e NFS-e) da SEFAZ. Hoje ela reúne mais de 200 mil documentos de cerca de 250 empresas.
 - Fiz os planos e a cobrança por assinatura, com proteção contra cobrança duplicada.
