@@ -256,12 +256,24 @@ FICHAS = {
 }
 LINKS = {"linkedin": "LinkedIn", "email": "E-mail"}
 
+# O GitHub reescreve o `media` que cita o tema e perde o `max-width` junto. Por isso
+# a versão de celular é uma só, e ela mesma escolhe as cores pelo tema.
+VARIAVEIS = {nome: f"var(--{nome})" for nome in TEMAS["claro"]}
+
+
+def com_temas(desenho):
+    claro, escuro = (";".join(f"--{k}:{v}" for k, v in TEMAS[t].items()) for t in ("claro", "escuro"))
+    css = f":root{{{claro}}}@media (prefers-color-scheme:dark){{:root{{{escuro}}}}}"
+    return desenho.replace("<style>", f"<style>{css}", 1)
+
+
 if __name__ == "__main__":
+    (PASTA / "abertura-celular.svg").write_text(com_temas(abertura(VARIAVEIS, True)))
+    for nome, dados in FICHAS.items():
+        (PASTA / f"{nome}-celular.svg").write_text(com_temas(ficha(VARIAVEIS, True, *dados)))
     for tema, cores in TEMAS.items():
-        for celular in (False, True):
-            fim = f"{'celular-' if celular else ''}{tema}.svg"
-            (PASTA / f"abertura-{fim}").write_text(abertura(cores, celular))
-            for nome, dados in FICHAS.items():
-                (PASTA / f"{nome}-{fim}").write_text(ficha(cores, celular, *dados))
+        (PASTA / f"abertura-{tema}.svg").write_text(abertura(cores, False))
+        for nome, dados in FICHAS.items():
+            (PASTA / f"{nome}-{tema}.svg").write_text(ficha(cores, False, *dados))
         for nome, texto in LINKS.items():
             (PASTA / f"{nome}-{tema}.svg").write_text(link(cores, texto))
