@@ -7,7 +7,6 @@ O texto vira contorno porque o GitHub não carrega fontes dentro de um SVG.
 Para mudar um texto ou uma cor, edite este arquivo e rode de novo.
 """
 
-import random
 import urllib.request
 from pathlib import Path
 
@@ -46,13 +45,20 @@ class Fonte:
         self.upem = self.tt["head"].unitsPerEm
         self.hb = hb.Font(hb.Face(hb.Blob.from_file_path(str(fixa))))
 
-    def desenhar(self, texto, x, y, corpo, cor, ancora="inicio", espaco=0):
+    def compor(self, texto):
         buf = hb.Buffer()
         buf.add_str(texto)
         buf.guess_segment_properties()
         hb.shape(self.hb, buf)
-        e = corpo / self.upem
-        largura = sum(p.x_advance * e + espaco for p in buf.glyph_positions) - espaco
+        return buf
+
+    def medir(self, texto, corpo, espaco=0):
+        pos = self.compor(texto).glyph_positions
+        return sum(p.x_advance * corpo / self.upem + espaco for p in pos) - espaco
+
+    def desenhar(self, texto, x, y, corpo, cor, ancora="inicio", espaco=0):
+        buf, e = self.compor(texto), corpo / self.upem
+        largura = self.medir(texto, corpo, espaco)
         x -= {"inicio": 0, "meio": largura / 2, "fim": largura}[ancora]
         caneta = SVGPathPen(self.glifos, ntos=lambda n: f"{n:.1f}".rstrip("0").rstrip("."))
         for info, pos in zip(buf.glyph_infos, buf.glyph_positions):
@@ -95,14 +101,14 @@ def abertura(c, celular):
     cofre = x0 - 12
 
     # Muitas linhas soltas entram pela esquerda, viram uma fila e saem organizadas.
-    sorte = random.Random(7)
-    n, estilo, linhas, pontos = 7, [], [], []
+    # Todas levam o mesmo ciclo, então chega um ponto a cada ciclo/n segundos.
+    ciclo, ordem = 14, [3, 0, 5, 1, 6, 2, 4]
+    n, estilo, linhas, pontos = len(ordem), [], [], []
     for i in range(n):
         y = topo + (base - 26 - topo) * i / (n - 1)
         d = f"M-10 {y:.1f}C{fila * .45:.0f} {y:.1f} {fila * .55:.0f} {meio} {fila} {meio}H{cofre}"
         linhas.append(f'<path d="{d}" fill="none" stroke="{c["linha"]}"/>')
-        dur, atraso = 11 + sorte.random() * 4, -sorte.random() * 15
-        estilo.append(f'.p{i}{{offset-path:path("{d}");animation:ir {dur:.1f}s {atraso:.1f}s linear infinite}}')
+        estilo.append(f'.p{i}{{offset-path:path("{d}");animation:ir {ciclo}s {-ciclo * ordem[i] / n:.1f}s linear infinite}}')
         pontos.append(f'<circle class="p p{i}" r="3" fill="{c["verde"]}"/>')
     f += linhas + pontos
     y0 = meio - (4 * lado + 3 * vao) / 2
@@ -112,6 +118,14 @@ def abertura(c, celular):
             vazio = col == colunas - 1 and lin > 0
             pinta = f'fill="none" stroke="{c["linha"]}"' if vazio else f'fill="{c["verde"]}" fill-opacity="{.28 + .5 * col / colunas:.2f}"'
             f.append(f'<rect x="{x0 + col * (lado + vao)}" y="{y0 + lin * (lado + vao)}" width="{lado}" height="{lado}" rx="2.5" {pinta}/>')
+            if vazio:
+                # Cada ponto que chega completa um quadrinho; no fim do ciclo esvazia.
+                chega = 100 * (2 * lin - 1) / n
+                f.append(f'<rect class="p q{lin}" x="{x0 + col * (lado + vao)}" y="{y0 + lin * (lado + vao)}" width="{lado}" height="{lado}" rx="2.5" fill="{c["verde"]}"/>')
+                estilo.append(
+                    f"@keyframes q{lin}{{0%,{chega:.1f}%{{opacity:0}}{chega + 5:.1f}%,92%{{opacity:.72}}100%{{opacity:0}}}}"
+                    f".q{lin}{{animation:q{lin} {ciclo}s linear infinite}}"
+                )
     f.append(F["mono"].desenhar("chega espalhado", m, base, 12, c["suave"]))
     f.append(F["mono"].desenhar("entra na fila", fila, base, 12, c["suave"], "meio"))
     f.append(F["mono"].desenhar("fica organizado", L - m, base, 12, c["suave"], "fim"))
@@ -127,12 +141,13 @@ def abertura(c, celular):
 # ------------------------------------------------------------------ fichas
 
 
-def ficha(c, celular, titulo, para, desenho):
-    L, A = (400, 156) if celular else (760, 96)
+def ficha(c, celular, titulo, para, stack, desenho):
+    L, A = (400, 178) if celular else (760, 114)
     f = [f'<path d="M0 8.5H{L}" stroke="{c["linha"]}"/>']
     f.append(F["texto"].desenhar(titulo, 0, 46 if celular else 50, 25, c["texto"], espaco=-.2))
     f.append(F["mono"].desenhar(para, 0, 70 if celular else 76, 12.5, c["suave"]))
-    x, y = (6, 112) if celular else (436, 50)
+    f.append(F["mono"].desenhar(stack, 0, 92 if celular else 98, 12.5, c["verde"]))
+    x, y = (6, 134) if celular else (436, 58)
     corpo, css = desenho(c, 388 if celular else 318)
     f.append(f'<g transform="translate({x} {y})">{"".join(corpo)}</g>')
     css = f".a{{opacity:0}}@media (prefers-reduced-motion:no-preference){{{css}}}"
@@ -190,7 +205,7 @@ def carteira(c, w):
     b, m = w - 12, w / 2
     f = [f'<path d="M0 0H{b}" stroke="{c["linha"]}"/>', no(c, 0), no(c, m)]
     f.append(f'<path d="M{b} -7L{b + 6} -3.5V3.5L{b} 7L{b - 6} 3.5V-3.5Z" fill="{c["verde"]}"/>')
-    f += [ponto(f"m{i}", c) for i in range(3)] + [ponto("t", c)] + rotulos(c, w, "progresso no jogo", "carteira", "token")
+    f += [ponto(f"m{i}", c) for i in range(3)] + [ponto("t", c)] + rotulos(c, w, "jogo", "carteira", "token")
     # O progresso vai se juntando na carteira e vira um token.
     css = andar("avanco", 0, m, 40) + "".join(f".m{i}{{animation:avanco 9s {.7 * i:.1f}s linear infinite}}" for i in range(3))
     css += (
@@ -210,12 +225,36 @@ def lojas(c, w):
     return f + r, css
 
 
+def blocos(c, w):
+    n, lado, b = 6, 14, w - 12
+    passo = (b - lado / 2 + 5) / (n - 1)
+    f, css = [f'<path d="M0 0H{b}" stroke="{c["linha"]}"/>'], ""
+    for i in range(n):
+        q = f'x="{-5 + i * passo:.1f}" y="{-lado / 2}" width="{lado}" height="{lado}" rx="2.5"'
+        f.append(f'<rect {q} fill="{c["fundo"]}" stroke="{c["verde"]}" stroke-width="1.5"/>')
+        # Sem animação, a corrente aparece completa.
+        f.append(f'<rect class="b{i}" {q} fill="{c["verde"]}"/>')
+        t = 4 + 11 * i
+        css += f"@keyframes b{i}{{0%,{t}%{{opacity:0}}{t + 6}%,90%{{opacity:1}}100%{{opacity:0}}}}.b{i}{{animation:b{i} 10s linear infinite}}"
+    return f + rotulos(c, w, "lote", "", "blockchain"), css
+
+
+def link(c, texto):
+    seta = F["mono"].desenhar("→", 0, 0, 15, c["verde"])
+    largura = F["texto"].medir(texto, 20)
+    corpo = F["texto"].desenhar(texto, 0, 22, 20, c["texto"]) + f'<g transform="translate({largura + 8:.1f} 21)">{seta}</g>'
+    corpo += f'<path d="M0 30.5H{largura:.1f}" stroke="{c["verde"]}"/>'
+    return svg(round(largura + 42), 34, texto, corpo, "")
+
+
 FICHAS = {
-    "notas": ("Captura de notas fiscais", "para escritórios de contabilidade", notas),
-    "cobranca": ("Cobrança por assinatura", "para a mesma plataforma", cobranca),
-    "carteira": ("Carteira digital para alunos", "para uma edtech de jogos educativos", carteira),
-    "gestao": ("Gestão para pequenos comércios", "Fenda, um SaaS em fase de MVP", lojas),
+    "notas": ("Captura de notas fiscais", "para escritórios de contabilidade", "NestJS · RabbitMQ · PostgreSQL", notas),
+    "cobranca": ("Cobrança por assinatura", "para a mesma plataforma", "NestJS · PostgreSQL · webhooks idempotentes", cobranca),
+    "carteira": ("Carteira digital para alunos", "para uma edtech de jogos educativos", "NestJS · viem · Polygon (rede de teste)", carteira),
+    "gestao": ("Gestão para pequenos comércios", "Fenda, um SaaS em fase de MVP", "NestJS · um PostgreSQL por serviço", lojas),
+    "agrochain": ("AgroChain", "projeto pessoal, aberto no GitHub →", "Solidity · Hardhat · Next.js · 139 testes", blocos),
 }
+LINKS = {"linkedin": "LinkedIn", "email": "E-mail"}
 
 if __name__ == "__main__":
     for tema, cores in TEMAS.items():
@@ -224,3 +263,5 @@ if __name__ == "__main__":
             (PASTA / f"abertura-{fim}").write_text(abertura(cores, celular))
             for nome, dados in FICHAS.items():
                 (PASTA / f"{nome}-{fim}").write_text(ficha(cores, celular, *dados))
+        for nome, texto in LINKS.items():
+            (PASTA / f"{nome}-{tema}.svg").write_text(link(cores, texto))
