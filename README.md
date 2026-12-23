@@ -1,36 +1,19 @@
-<h1 align="center">Evilis Glenio</h1>
-<p align="center">
-  <strong>Desenvolvedor Fullstack | Next.js | NestJS | TypeScript | .NET</strong>
-</p>
+# Oi, eu sou o Evilis
 
-## 👨🏻‍💻 Sobre Mim
+Sou desenvolvedor full stack em Natal/RN e trabalho com TypeScript, NestJS, Next.js e PostgreSQL.
 
-Sou Desenvolvedor Fullstack na **Montenegro Hub**, atuando no desenvolvimento de aplicações web modernas e performáticas.  
+Na [Montenegro](https://www.linkedin.com/in/evilis-glenio/) faço parte do time que constrói a NumbersTech, uma plataforma para escritórios de contabilidade:
 
-Trabalho principalmente com **Next.js**, **NestJS**, e **TypeScript**, construindo soluções completas — do backend robusto ao frontend responsivo.  
+- Fiz a captura automática de notas fiscais (NF-e, CT-e e NFS-e) da SEFAZ. Hoje ela reúne mais de 200 mil documentos de cerca de 250 empresas.
+- Fiz os planos e a cobrança por assinatura, com proteção contra cobrança duplicada.
+- Fiz a emissão de NFS-e em lote e integrações com ERP, folha de pagamento e ponto.
 
-Valorizo **código limpo, boas práticas, versionamento com Git, integração contínua e containers com Docker**, sempre com foco em gerar impacto real para os projetos em que participo.
+Em paralelo, faço o backend da carteira digital em blockchain de uma edtech de jogos educativos e de um sistema de gestão para pequenos comércios.
 
-## 🛠️ Tecnologias e Ferramentas
+Uso agentes de IA no dia a dia, sempre com revisão de código e teste antes de a mudança entrar.
 
-- **Frontend:** Next.js, React, TypeScript, TailwindCSS  
-- **Backend:** NestJS, .Net, C#
-- **Banco de Dados:** PostgreSQL, SQL Server, MySQL
-- **Infra & DevOps:** Docker, GitHub Actions  
-- **Ferramentas:** Git, Swagger
+Quase todo esse código fica em repositórios privados. Aqui no perfil público, o projeto que mais mostra como eu trabalho é o [AgroChain](https://github.com/EvilisGlenio/agrochain): contratos de token, NFT, staking e votação em Solidity, com frontend em Next.js e 139 testes.
 
-## 💡 Filosofia
+**Uso no dia a dia:** TypeScript · NestJS · Next.js · React · PostgreSQL · Redis · RabbitMQ · Docker · Python · Solidity
 
-"A qualidade de um software é medida pela sua capacidade de evoluir."  
-Por isso, busco sempre aplicar **arquiteturas bem definidas, testes automatizados e boas práticas de desenvolvimento**.
-
-## 📌 Projetos em Destaque
-
-Atualmente estou construindo projetos pessoais para compartilhar aqui em breve.  
-Enquanto isso, você pode conferir meu portfólio: [evilis-glenio-app.vercel.app](https://evilis-glenio-app.vercel.app)
-
-## 📫 Como me encontrar
-
-- [LinkedIn](https://www.linkedin.com/in/evilis-glenio/)  
-- [Portfólio](https://evilis-glenio-app.vercel.app/)  
-- [E-mail](mailto:glenio.developer@gmail.com)
+[LinkedIn](https://www.linkedin.com/in/evilis-glenio/) · [E-mail](mailto:glenio.developer@gmail.com)
