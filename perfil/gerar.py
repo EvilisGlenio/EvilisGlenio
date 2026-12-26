@@ -239,6 +239,85 @@ def blocos(c, w):
     return f + rotulos(c, w, "lote", "", "blockchain"), css
 
 
+def celular_apollo(c, w):
+    b, m = w - 12, w / 2
+    f = [f'<path d="M0 0H{b - 11}" stroke="{c["linha"]}"/>', no(c, 0), no(c, m)]
+    f.append(f'<rect x="{b - 11}" y="-22" width="22" height="40" rx="4" fill="{c["fundo"]}" stroke="{c["verde"]}" stroke-width="1.5"/>')
+    css = andar("arquivo", 0, b - 11, 40) + ".d{animation:arquivo 9s linear infinite}"
+    # Quando o arquivo chega, as barras do app se atualizam. Sem animação, aparecem cheias.
+    for i, t in enumerate((13, 8, 11)):
+        f.append(f'<rect class="g{i}" x="{b - 6.5}" y="{-14 + 9 * i}" width="{t}" height="4" rx="2" fill="{c["verde"]}"/>')
+        ini = 38 + 5 * i
+        css += (
+            f"@keyframes g{i}{{0%,{ini}%{{transform:scaleX(.25)}}{ini + 8}%,94%{{transform:scaleX(1)}}100%{{transform:scaleX(.25)}}}}"
+            f".g{i}{{transform-box:fill-box;transform-origin:left;animation:g{i} 9s ease-in-out infinite}}"
+        )
+    return f + [ponto("d", c)] + rotulos(c, w, "finanças", "um arquivo", "app"), css
+
+
+def contratos(c, w):
+    b, m = w - 12, w / 2
+    f = [f'<path d="M0 0H{b}" stroke="{c["linha"]}"/>', no(c, 0), ponto("k", c)]
+    css = andar("contrato", 0, m - 12, 24) + ".k{animation:contrato 10s linear infinite}"
+    # As cobranças do mês nascem do contrato e são pagas; a última fica em atraso.
+    for i in range(5):
+        x = m - 12 + i * (b + 5 - m) / 4
+        q = f'x="{x:.1f}" y="-7" width="14" height="14" rx="2.5"'
+        f.append(f'<rect {q} fill="{c["fundo"]}" stroke="{c["verde"]}" stroke-width="1.5"{" stroke-dasharray='3 2.5'" if i == 4 else ""}/>')
+        if i < 4:
+            t = 24 + 10 * i
+            f.append(f'<rect class="k{i}" {q} fill="{c["verde"]}"/>')
+            css += f"@keyframes k{i}{{0%,{t}%{{opacity:0}}{t + 5}%,92%{{opacity:1}}100%{{opacity:0}}}}.k{i}{{animation:k{i} 10s linear infinite}}"
+    return f + rotulos(c, w, "contrato", "cobranças", "em atraso"), css
+
+
+def horas(c, w):
+    b, m = w - 12, w / 2
+    f = [f'<path d="M0 -14H{m - 24:.0f}L{m} 0H{b - 26}M0 0H{m}M0 14H{m - 24:.0f}L{m} 0" fill="none" stroke="{c["linha"]}"/>']
+    f += [no(c, 0, y).replace('r="5"', 'r="4"') for y in (-14, 0, 14)] + [no(c, m)]
+    css = ""
+    for i, y in enumerate((-14, 0, 14)):
+        f.append(ponto(f"h{i}", c))
+        css += (
+            f"@keyframes h{i}{{0%{{transform:translate(0,{y}px);opacity:0}}6%{{opacity:1}}28%{{transform:translate({m - 24:.0f}px,{y}px)}}"
+            f"36%{{transform:translate({m:.0f}px,0)}}56%{{opacity:1}}60%,100%{{transform:translate({b - 28:.0f}px,0);opacity:0}}}}"
+            f".h{i}{{animation:h{i} 9s linear infinite}}"
+        )
+    for i, h in enumerate((16, 26, 20, 32)):
+        f.append(f'<rect class="r{i}" x="{b - 24 + 8 * i}" y="{16 - h}" width="5" height="{h}" rx="1.5" fill="{c["verde"]}"/>')
+        ini = 56 + 3 * i
+        css += (
+            f"@keyframes r{i}{{0%,{ini}%{{transform:scaleY(.3)}}{ini + 8}%,95%{{transform:scaleY(1)}}100%{{transform:scaleY(.3)}}}}"
+            f".r{i}{{transform-box:fill-box;transform-origin:bottom;animation:r{i} 9s ease-in-out infinite}}"
+        )
+    return f + rotulos(c, w, "ponto, folha e tarefas", "", "horas"), css
+
+
+def certificados(c, w):
+    n, b = 7, w - 12
+    f, css = [f'<path d="M0 0H{b}" stroke="{c["linha"]}"/>'], ""
+    for i in range(n):
+        x = i * b / (n - 1)
+        f.append(no(c, x, cheio=i < n - 2))
+        if i >= n - 2:
+            # Os que vencem logo recebem um aviso em volta.
+            f.append(f'<circle class="v" cx="{x:.0f}" cy="0" r="10" fill="none" stroke="{c["verde"]}" stroke-width="1.5"/>')
+    css = "@keyframes aviso{0%,100%{opacity:.15}50%{opacity:1}}.v{animation:aviso 3s ease-in-out infinite}"
+    return f + rotulos(c, w, "em dia", "", "perto de vencer"), css
+
+
+def acessos(c, w):
+    b, f, css = w - 12, [], ""
+    uso = ["01233210", "12343321", "00122100"]
+    # Cada linha é uma aplicação; quanto mais cheio, mais gente usando naquela hora.
+    for lin, linha in enumerate(uso):
+        for col, v in enumerate(linha):
+            x, y = -5 + col * (b - 9) / (len(linha) - 1), -20 + 13 * lin
+            f.append(f'<rect class="u u{(col * 3 + lin * 5) % 4}" x="{x:.1f}" y="{y}" width="18" height="9" rx="2.5" fill="{c["verde"]}" fill-opacity="{(.1, .28, .5, .74, 1)[int(v)]}"/>')
+    css = "@keyframes uso{0%,100%{opacity:1}50%{opacity:.45}}" + "".join(f".u{i}{{animation:uso 6s {-1.5 * i}s ease-in-out infinite}}" for i in range(4))
+    return f + rotulos(c, w, "manhã", "", "noite"), css
+
+
 def link(c, texto):
     seta = F["mono"].desenhar("→", 0, 0, 15, c["verde"])
     largura = F["texto"].medir(texto, 20)
@@ -249,10 +328,15 @@ def link(c, texto):
 
 FICHAS = {
     "notas": ("Captura de notas fiscais", "para escritórios de contabilidade", "NestJS · RabbitMQ · PostgreSQL", notas),
-    "cobranca": ("Cobrança por assinatura", "para a mesma plataforma", "NestJS · PostgreSQL · webhooks idempotentes", cobranca),
+    "contratos": ("Contratos e inadimplência", "para escritórios de contabilidade", "NestJS · PostgreSQL · Redis · Next.js", contratos),
+    "horas": ("Painel de horas", "para RH e gerência da Montenegro", "NestJS · Next.js · Tailwind CSS", horas),
+    "cobranca": ("Cobrança por assinatura", "para a NumbersTech", "NestJS · PostgreSQL · webhooks idempotentes", cobranca),
+    "certificados": ("Certificados digitais", "na NumbersTech, feito com o time", "NestJS · PostgreSQL · Next.js", certificados),
+    "acessos": ("Painel de acessos", "para quem administra a NumbersTech", "NestJS · PostgreSQL · Next.js", acessos),
     "carteira": ("Carteira digital para alunos", "para jogos educativos, na residência do iRede", "NestJS · viem · Polygon (rede de teste)", carteira),
     "gestao": ("Gestão para pequenos comércios", "Fenda Software, SaaS em fase de MVP", "NestJS · um PostgreSQL por serviço", lojas),
     "agrochain": ("AgroChain", "projeto pessoal, aberto no GitHub →", "Solidity · Hardhat · Next.js · 159 testes", blocos),
+    "apollo": ("Apollo", "app pessoal, aberto no GitHub →", "Kotlin · Jetpack Compose · Material 3", celular_apollo),
 }
 LINKS = {"linkedin": "LinkedIn", "email": "E-mail"}
 
