@@ -250,9 +250,9 @@ def link(c, texto):
 FICHAS = {
     "notas": ("Captura de notas fiscais", "para escritórios de contabilidade", "NestJS · RabbitMQ · PostgreSQL", notas),
     "cobranca": ("Cobrança por assinatura", "para a mesma plataforma", "NestJS · PostgreSQL · webhooks idempotentes", cobranca),
-    "carteira": ("Carteira digital para alunos", "para uma edtech de jogos educativos", "NestJS · viem · Polygon (rede de teste)", carteira),
-    "gestao": ("Gestão para pequenos comércios", "Fenda, um SaaS em fase de MVP", "NestJS · um PostgreSQL por serviço", lojas),
-    "agrochain": ("AgroChain", "projeto pessoal, aberto no GitHub →", "Solidity · Hardhat · Next.js · 139 testes", blocos),
+    "carteira": ("Carteira digital para alunos", "para jogos educativos, na residência do iRede", "NestJS · viem · Polygon (rede de teste)", carteira),
+    "gestao": ("Gestão para pequenos comércios", "Fenda Software, SaaS em fase de MVP", "NestJS · um PostgreSQL por serviço", lojas),
+    "agrochain": ("AgroChain", "projeto pessoal, aberto no GitHub →", "Solidity · Hardhat · Next.js · 159 testes", blocos),
 }
 LINKS = {"linkedin": "LinkedIn", "email": "E-mail"}
 

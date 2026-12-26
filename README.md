@@ -10,15 +10,15 @@ Busca sozinha as notas (NF-e, CT-e e NFS-e) nos sistemas do governo. Já reúne 
 
 Vai permitir vender planos mensais, com cupom e troca de plano. Se o provedor de pagamento manda o mesmo aviso duas vezes, o cliente não é cobrado de novo.
 
-<picture><source media="(max-width: 600px)" srcset="perfil/carteira-celular.svg"><source media="(prefers-color-scheme: dark)" srcset="perfil/carteira-escuro.svg"><img src="perfil/carteira-claro.svg" alt="Carteira digital para alunos, para uma edtech de jogos educativos. NestJS, viem e Polygon em rede de teste." width="100%"></picture>
+<picture><source media="(max-width: 600px)" srcset="perfil/carteira-celular.svg"><source media="(prefers-color-scheme: dark)" srcset="perfil/carteira-escuro.svg"><img src="perfil/carteira-claro.svg" alt="Carteira digital para alunos, para jogos educativos, na residência do iRede. NestJS, viem e Polygon em rede de teste." width="100%"></picture>
 
-O progresso da criança no jogo vira um token em blockchain, sem ela lidar com senha nem chave. Eu faço o backend.
+O progresso da criança no jogo vira um token em blockchain, sem ela lidar com senha nem chave. Faço o backend na residência em Web 3.0 do iRede.
 
-<picture><source media="(max-width: 600px)" srcset="perfil/gestao-celular.svg"><source media="(prefers-color-scheme: dark)" srcset="perfil/gestao-escuro.svg"><img src="perfil/gestao-claro.svg" alt="Gestão para pequenos comércios: Fenda, um SaaS em fase de MVP. NestJS e um PostgreSQL por serviço." width="100%"></picture>
+<picture><source media="(max-width: 600px)" srcset="perfil/gestao-celular.svg"><source media="(prefers-color-scheme: dark)" srcset="perfil/gestao-escuro.svg"><img src="perfil/gestao-claro.svg" alt="Gestão para pequenos comércios: Fenda Software, SaaS em fase de MVP. NestJS e um PostgreSQL por serviço." width="100%"></picture>
 
-Produtos, estoque, vendas e caixa, com os dados de cada loja separados. Estou criando com sócios e cuido do backend.
+Produtos, estoque, vendas e caixa, com os dados de cada loja separados. É a Fenda Software, que estou criando com sócios. Cuido do backend.
 
-<a href="https://github.com/EvilisGlenio/agrochain"><picture><source media="(max-width: 600px)" srcset="perfil/agrochain-celular.svg"><source media="(prefers-color-scheme: dark)" srcset="perfil/agrochain-escuro.svg"><img src="perfil/agrochain-claro.svg" alt="AgroChain, projeto pessoal aberto no GitHub. Solidity, Hardhat, Next.js e 139 testes." width="100%"></picture></a>
+<a href="https://github.com/EvilisGlenio/agrochain"><picture><source media="(max-width: 600px)" srcset="perfil/agrochain-celular.svg"><source media="(prefers-color-scheme: dark)" srcset="perfil/agrochain-escuro.svg"><img src="perfil/agrochain-claro.svg" alt="AgroChain, projeto pessoal aberto no GitHub. Solidity, Hardhat, Next.js e 159 testes." width="100%"></picture></a>
 
 O [AgroChain](https://github.com/EvilisGlenio/agrochain) registra lotes agro em blockchain. Quase todo o resto fica em repositórios privados, então é por ele que dá para ver como eu trabalho.
 
